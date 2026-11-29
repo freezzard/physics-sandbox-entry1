@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tumbleworks — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; background: #20303f; color: #f2f6fa; }
+  #app { width: 1248px; margin: 0 auto; padding: 10px 16px 12px; }
+  header { display: flex; align-items: baseline; gap: 14px; }
+  h1 { font-size: 27px; letter-spacing: 1.5px; color: #ffcf3f; text-shadow: 0 2px 0 #8a5a24; }
+  #tagline { font-size: 13.5px; color: #bcd6ea; }
+  #counters { margin-left: auto; font-size: 14px; color: #ffe9a8; font-variant-numeric: tabular-nums; }
+  #toolbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; background: #2c4256; border: 2px solid #47617a; border-radius: 10px; padding: 7px 10px; margin: 8px 0; }
+  .group { display: flex; gap: 4px; align-items: center; }
+  .group .caption { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: #8fb0c9; margin-right: 2px; }
+  button { font: inherit; font-size: 13px; padding: 5px 9px; border-radius: 7px; border: 2px solid #5b7a96; background: #3a5a75; color: #eef5fb; cursor: pointer; }
+  button:hover { background: #487096; }
+  button.active { background: #ffcf3f; border-color: #c9932b; color: #43300a; font-weight: 700; }
+  button.scene { background: #37543f; border-color: #5d8a68; }
+  button.scene:hover { background: #44704f; }
+  input[type="range"] { width: 92px; accent-color: #ffcf3f; }
+  #stage { display: block; background: #aee3ff; border: 3px solid #101c28; border-radius: 8px; }
+  #hint { font-size: 12.5px; color: #9fc0d8; margin-top: 7px; }
+  #hint b { color: #ffd968; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TUMBLEWORKS</h1>
+    <div id="tagline">the physics sandbox — build it, break it, launch it</div>
+    <div id="counters">Bodies: <span id="bodyCount">0</span> · Energy: <span id="energyReadout">0</span> · <span id="modeReadout">LIVE</span></div>
+  </header>
+  <div id="toolbar">
+    <div class="group"><span class="caption">Tool</span>
+      <button data-tool="ball">Ball</button><button data-tool="crate" class="active">Crate</button><button data-tool="plank">Plank</button><button data-tool="triangle">Wedge</button><button data-tool="grab">Grab</button><button data-tool="bomb">Bomb</button><button data-tool="pin">Pin</button><button data-tool="erase">Erase</button>
+    </div>
+    <div class="group"><span class="caption">Material</span>
+      <button data-material="wood" class="active">Wood</button><button data-material="steel">Steel</button><button data-material="rubber">Rubber</button><button data-material="ice">Ice</button>
+    </div>
+    <div class="group"><span class="caption">Build</span>
+      <button class="scene" data-scene="tower">Tower</button><button class="scene" data-scene="pyramid">Pyramid</button><button class="scene" data-scene="domino">Dominoes</button><button class="scene" data-scene="car">Car Ramp</button><button class="scene" data-scene="bridge">Bridge</button><button class="scene" data-scene="pit">Ball Pit</button>
+    </div>
+    <div class="group"><span class="caption">Gravity</span>
+      <input id="gravitySlider" type="range" min="-30" max="30" value="16">
+      <button id="flipGravity">Flip</button>
+    </div>
+    <div class="group">
+      <button id="pauseButton">Pause</button><button id="shakeButton">Shake</button><button id="clearButton">Clear</button>
+    </div>
+  </div>
+  <canvas id="stage" width="1216" height="618"></canvas>
+  <div id="hint">Click the sky to drop the selected shape · drag a <b>plank</b> out to size it · <b>grab</b> a body and fling it · pin a plank mid-air to build a roof · drop a <b>bomb</b> on your tower · keys <b>1–8</b> switch tools, <b>space</b> pauses, <b>G</b> flips gravity.</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
